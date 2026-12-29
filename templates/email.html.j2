@@ -1,0 +1,61 @@
+{% set serif = "font-family:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif" %}
+{% set sans = "font-family:'Avenir Next','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" %}
+{% macro entry(s, big=false) %}
+<tr><td style="padding:0 0 26px">
+<{{ 'h2' if big else 'h3' }} style="margin:0 0 4px;{{ serif }};font-size:{{ 26 if big else 20 }}px;line-height:1.25;font-weight:700"><a href="{{ s.lead.url }}" style="color:#14202e;text-decoration:none">{{ s.copy.headline }}</a></{{ 'h2' if big else 'h3' }}>
+<p style="margin:0 0 10px;{{ sans }};font-size:13px;line-height:1.4;color:#566270">{{ basis(s) }}</p>
+{% if s.written_by == 'excerpt' %}
+<p style="margin:0 0 10px">From the source: “{{ s.copy.what }}”</p>
+{% else %}
+<p style="margin:0 0 10px">{{ s.copy.what }}</p>
+<p style="margin:0 0 10px"><b>Why it matters.</b> {{ s.copy.why }}</p>
+{% if s.copy.caveat %}<p style="margin:0 0 10px;color:#404c5a"><b>Caveat.</b> {{ s.copy.caveat }}</p>{% endif %}
+{% endif %}
+<p style="margin:0;{{ sans }};font-size:14px;line-height:1.7">
+<a href="{{ s.lead.url }}" style="color:#1f5fb8">Read the source</a>
+{%- for label, url in further(s) %}&ensp; <a href="{{ url }}" style="color:#1f5fb8">{{ label }}</a>{% endfor %}
+{%- if vote %}&ensp; <a href="{{ vote(s, 'up') }}" style="color:#566270">Useful</a>&ensp; <a href="{{ vote(s, 'down') }}" style="color:#566270">Not useful</a>{% endif %}</p>
+</td></tr>
+{% endmacro %}
+{% macro heading(label) %}
+<tr><td style="padding:14px 0 16px;border-top:2px solid #14202e"><h2 style="margin:0;{{ serif }};font-size:22px;line-height:1.2;font-weight:400;color:#14202e">{{ label }}</h2></td></tr>
+{% endmacro %}
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ n.name }}, {{ issue.date | longday }}</title>
+</head>
+<body style="margin:0;padding:0;background:#ffffff">
+<div style="display:none;max-height:0;overflow:hidden">{{ (issue.intro or lead.copy.what)[:140] }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="padding:28px 18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;text-align:left;{{ serif }};font-size:17px;line-height:1.55;color:#14202e">
+<tr><td style="padding:0 0 22px">
+<h1 style="margin:0;{{ serif }};font-size:44px;line-height:1;font-weight:400;letter-spacing:-1px">{{ n.name }}</h1>
+<p style="margin:8px 0 0;{{ sans }};font-size:14px;color:#566270">{{ issue.date | longday }}. <a href="{{ url }}" style="color:#1f5fb8">Read on the web</a></p>
+</td></tr>
+{% if issue.correction %}<tr><td style="padding:0 0 28px;font-size:17px;line-height:1.5"><strong>Correction.</strong> {{ issue.correction }}</td></tr>{% endif %}
+{% if issue.intro %}<tr><td style="padding:0 0 28px;font-size:19px;line-height:1.5">{{ issue.intro }}</td></tr>{% endif %}
+{{ entry(lead, true) }}
+{% for label, group in sections %}
+{{ heading(label) }}
+{% for s in group %}{{ entry(s) }}{% endfor %}
+{% endfor %}
+{% if pick %}
+{{ heading('The residual') }}
+<tr><td style="padding:0 0 16px;{{ sans }};font-size:14px;line-height:1.5;color:#566270">The best story that few people noticed: the most merit among the less popular ones not covered above.</td></tr>
+{{ entry(pick) }}
+{% endif %}
+{% if links %}
+{{ heading('Also this week') }}
+<tr><td style="padding:0 0 26px">{% for s in links %}<p style="margin:0 0 10px"><a href="{{ s.lead.url }}" style="color:#1f5fb8">{{ s.lead.title }}</a> <span style="{{ sans }};font-size:13px;color:#566270">{{ s.lead.publisher }}</span></p>{% endfor %}</td></tr>
+{% endif %}
+<tr><td style="padding:16px 0 0;border-top:1px solid #d7dde4;{{ sans }};font-size:13px;line-height:1.6;color:#566270">
+<p style="margin:0 0 10px">Written by a program from {{ thousands(issue.stats['items']) }} items. Numbers, names and quotes were checked against the sources by code, not by a person. {% if issue.disclosure is defined %}{{ issue.disclosure }} {% endif %}“Why it matters” is the model’s inference.</p>
+<p style="margin:0"><a href="{{ url }}" style="color:#1f5fb8">See every story considered and how it scored</a></p>
+</td></tr>
+</table></td></tr></table>
+</body>
+</html>

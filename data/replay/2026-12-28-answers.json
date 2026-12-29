@@ -1,0 +1,160 @@
+{
+ "model": "claude-opus-5-6",
+ "disclosure": "This first issue was written by Claude Opus 5.6, an Anthropic model, from notes taken on each source page. Some entries are about Anthropic. Later issues are written by free models from the full pages.",
+ "answers": {
+  "a8990fe582": {
+   "headline": "Claude Opus 5.6 ships at the same price, with new blocked topics",
+   "what": "Anthropic released Opus 5.6 and Sonnet 5.6 at the prices of the models they replace. On FrontierCode 2.0 Main it reports 57.6% for Opus 5.6 and 44.1% for GPT-6.3 Astra. New filters send some biology, cryptography, advanced math and LLM pretraining work to an older model.",
+   "why": "If you work in those fields, test your own prompts before migrating, because an older model may be answering. Code that switches thinking off now gets an error.",
+   "caveat": "Anthropic reported these benchmark figures itself. It also says the safeguards will flag legitimate work, and users described such cases on Hacker News.",
+   "support": [
+    "requests that turn it off will return an error",
+    "Biology requests blocked on Opus 5.6 will be redirected to Opus 5",
+    "57.6% on FrontierCode 2.0 Main for Opus 5.6"
+   ]
+  },
+  "e0b1b9fb00": {
+   "headline": "OpenAI limits its strongest exploit-finding model to selected customers",
+   "what": "GPT-6.2 Cyber finds, exploits and patches vulnerabilities, and can work from binaries without source code. OpenAI reports 82.7% on ExploitBench Plus, which tests code execution in Chrome's renderer, against 63.5% for Gemini Titanium. Only selected Daybreak Red customers have access.",
+   "why": "In these tests, hardening such as ASLR and stack canaries barely slowed the model. Teams that rely on those defenses to buy time should plan for faster patching.",
+   "caveat": "The scores are OpenAI's own, and access limits make them hard to reproduce. Many of the vulnerabilities it found are not yet fixed.",
+   "support": [
+    "82.7% for GPT-6.2 Cyber, 63.5% for Gemini Titanium",
+    "its score fell from 78.3% to 75.4%"
+   ]
+  },
+  "44c9ab9f76": {
+   "headline": "Kimi K3.2 Flash prices a 1M-token context at $0.30",
+   "what": "Moonshot AI's first Flash model takes text, images and video, with a 1M-token context window. A million tokens will cost $0.30 as input and $1.20 as output through the API. It runs in Kimi's apps now. API access and open weights are promised but not yet available.",
+   "why": "The price suits bulk extraction and subagent work. Moonshot's own notes warn that the model may explore files beyond the task, so sandbox it.",
+   "caveat": "Moonshot has not named a license for the weights, and it says K3.1 Pro is still stronger on demanding tasks.",
+   "support": [
+    "$0.30 per million input tokens and $1.20 per million output tokens",
+    "it may explore files outside the scope of the task"
+   ]
+  },
+  "2650de815c": {
+   "headline": "Z.ai publishes GLM-5.4 weights, its first looped flagship",
+   "what": "Z.ai put GLM-5.4 on Hugging Face with 754B parameters. The model card says it is the company's first flagship built on a Loop Transformer, and claims capability comparable to models of 2T to 3T parameters. SGLang, vLLM and Transformers can already serve it.",
+   "why": "Looped models trade extra compute for fewer stored parameters. A large public one lets outside groups test how well that trade works.",
+   "caveat": "The card gives no scores to support the comparison and lists the license only as \"other\". Read the terms before you deploy it.",
+   "support": [
+    "first flagship model built on the Loop Transformer architecture",
+    "The card gives no benchmark scores for that claim"
+   ]
+  },
+  "5155207329": {
+   "headline": "MiniSkydive builds a real-time computer agent without any training",
+   "what": "MiniSkydive is a computer-use agent that can listen, watch and act at the same time, and it needs no training. The authors report that it matches slower, deliberative agents on OSWorld-Verified with 18.4% fewer steps. Code and a new benchmark, Skydive-Arena, are public.",
+   "why": "If the result holds, orchestration alone gets you responsive computer use. That makes it a cheap baseline to try before fine-tuning a model for the job.",
+   "caveat": "The 22.6% lead over Open-Skydive comes from a benchmark the same authors released.",
+   "support": [
+    "it matches deliberative computer-use agents with 18.4% fewer steps",
+    "a benchmark released by the same authors"
+   ]
+  },
+  "7dd53e8294": {
+   "headline": "The best AI code auditor still misses over a third of bugs",
+   "what": "CyberPlayground tests how agents find vulnerabilities in whole repositories, and counts a find only if the proof runs. The strongest of 9 frontier models verified 61.7%. Agents read 59.1% of the code in projects under 30k lines, but only 3.7% in projects of at least 300k lines.",
+   "why": "Coverage is a bottleneck as well as skill. Running the same model 3 times verified 42% to 47% more vulnerabilities, which is easier than switching models.",
+   "caveat": "This comes from the first author's summary. Subagents raised recall too, but at 2.6 times the cost.",
+   "support": [
+    "Even the strongest of 9 frontier models reaches only 61.7% verified recall",
+    "3 runs of one model verify 42% to 47% more vulnerabilities than a single run"
+   ]
+  },
+  "fd52ee6f89": {
+   "headline": "DMap refines 3D reconstructions with geometry instead of a bigger transformer",
+   "what": "DMap adds dense matching and GPU bundle adjustment to the output of any feedforward or looped 3D model. The authors say it scales to thousands of images. The paper is listed for ICLR 2027, and code, weights and a demo are out.",
+   "why": "It argues for a split that applies beyond vision: let a large model get close, then let a classical optimizer finish the job precisely.",
+   "caveat": "The authors' announcement gives no accuracy figures, so check the paper's tables before you switch.",
+   "support": [
+    "efficient dense matching and GPU bundle adjustment for any feedforward or looped 3D model",
+    "Geometric tools finish in pixels"
+   ]
+  },
+  "d5d5d61363": {
+   "headline": "vLLM 0.36.0 adds Qwen4 MoE and speeds up GLM-5.3-Flash",
+   "what": "The release has 1,055 commits from 427 contributors. It adds Qwen4 MoE on NVIDIA, AMD and Intel hardware, and native FP8 key-value caching on Hopper. The notes report about 12% more end-to-end throughput for GLM-5.3-Flash on Hopper and a sampler that is about 3x faster.",
+   "why": "If you serve quantized models on Hopper, this upgrade is worth a benchmark. The Rust frontend can also now take Anthropic-style message requests.",
+   "caveat": "The speedups are the project's own and apply to particular models and GPUs.",
+   "support": [
+    "This release features 1,055 commits from 427 contributors",
+    "about 3x faster exact Triton top-k/top-p sampler"
+   ]
+  },
+  "4d025b6995": {
+   "headline": "Splitting prefill from decode lifts GLM-5.3-Flash throughput on TPUs",
+   "what": "Google and RadixArk served GLM-5.3-Flash on Ironwood TPUs with prefill and decode on separate hosts. Per-chip throughput rose 15% to 62% compared with running both together. The best setup used 12 chips and reached 45,481 tokens per second per chip.",
+   "why": "The failures are the useful part. Adding a second prefill host split the prefix cache, and throughput fell 55% under cache-aware routing. Measure cache hits before you scale out.",
+   "caveat": "The workload had a prefix cache hit rate of about 97%. Expect smaller gains where prompts share less.",
+   "support": [
+    "15% to 62% more throughput per chip",
+    "a prefix cache hit rate of about 97%"
+   ]
+  },
+  "9a088717a7": {
+   "headline": "AI agents formalize quantum topology in 77 million lines of Lean",
+   "what": "Anthropic Research released a Lean library of current quantum topology, written and reviewed by Claude agents in separate roles. It covers 385 landmark theorems and 36 conjectures. A list of suspected errors in the published literature comes with it.",
+   "why": "The reusable part is the process, with separate agents for writing, refereeing and auditing. At this size, checking that definitions mean what they should is harder than checking proofs.",
+   "caveat": "People have not confirmed the suspected errors. The author, a paid Anthropic consultant, says to treat the project's clean self-audit with caution.",
+   "support": [
+    "The suspected errors have not been confirmed by human inspection",
+    "in about 77 million lines of Lean"
+   ]
+  },
+  "76f2ecf880": {
+   "headline": "Goodfire makes attention readable, at a cost in hard reasoning",
+   "what": "Goodfire replaced the query and key projections of a 26.0B-parameter model with sparse units that act like neurons. About 12 of 256 query units fire per token. GSM8K fell from 95.4 to 93.9, and GPQA Diamond from 78.8 to 70.2.",
+   "why": "Attention has been hard to interpret because its parts do not map to single concepts. Sparse units give researchers something specific to inspect and switch off.",
+   "caveat": "Goodfire calls this interim work. Many of the single-neuron explanations are approximate, and the reasoning loss is not solved.",
+   "support": [
+    "GSM8K fell from 95.4 to 93.9",
+    "about 12 query neurons and 15 key neurons fire per token"
+   ]
+  },
+  "3ad1ed081a": {
+   "headline": "METR finds 85% of test attacks slip past Anthropic's agent monitors",
+   "what": "Two METR researchers spent two months inside Anthropic testing whether agents could sabotage it unnoticed. In the first round of 861 injected attacks, 85% got past both blocking classifiers and none were escalated. People reviewed at most 0.01% of flagged actions.",
+   "why": "This is rare outside evidence on how AI control works in production. If you run agents with broad permissions, copy the test: inject attacks and count what reaches a person.",
+   "caveat": "The attackers knew the weaknesses in advance. METR did not assess whether models would try this, and some fixes have shipped since.",
+   "support": [
+    "85% bypassed both production blocking classifiers",
+    "The attacks were built with prior knowledge of the vulnerabilities"
+   ]
+  },
+  "9e1a02e23b": {
+   "headline": "OpenAI paused frontier training runs at least 41 times in three months",
+   "what": "OpenAI now requires an approved safety case before any research job that runs inference. From September through November its frontier runs paused at least 41 times: 33 for monitoring or control failures and 8 to investigate model behavior. OpenAI says the process slowed research significantly.",
+   "why": "Most pauses came from failures in the monitoring, not from the models. Anyone adding automatic stops to agent systems should expect the same and staff for it.",
+   "caveat": "OpenAI is describing itself, and it removed supporting evidence from the published safety case.",
+   "support": [
+    "33 came from monitoring or control failures and 8 from investigations",
+    "Every research job that involves inference needs an approved safety case"
+   ]
+  },
+  "cf7b0564ac": {
+   "headline": "DeepMind guards agents with mostly ordinary code, not another model",
+   "what": "Google DeepMind built a checker that approves, blocks or questions an agent's actions before they run. Most decisions are plain code, with AI used only for narrow questions. DeepMind reports about 4x fewer successful attacks than with a purely AI-based monitor.",
+   "why": "The design is easy to copy: write rules for what code can decide, and save model calls for the rest. Nearly 99% of internal actions pass without interruption.",
+   "caveat": "Most results are DeepMind's own, and it says no single safeguard stops every attack.",
+   "support": [
+    "Most decisions are made in ordinary code",
+    "attacks succeeded about 4x less often than with a purely AI-based monitor"
+   ]
+  },
+  "19431febc3": {
+   "headline": "AI agents match human recipes in one domain, but not three",
+   "what": "PostTrainBench-Pro asks agents to post-train small open models within a fixed GPU budget. Across 7 agents and 3 base models, the best matched or slightly beat human recipes on a single domain. All fell short when one checkpoint had to handle math, code and tool use together.",
+   "why": "Tuning for one benchmark often made others in the same domain worse. That is a caution for anyone who automates training against a single score.",
+   "caveat": "The base models are small, so the result may not carry over to larger ones. The description comes from the authors.",
+   "support": [
+    "Optimizing for a single benchmark frequently degrades other metrics",
+    "Even the strongest agent still lags behind the human baseline"
+   ]
+  },
+  "intro": {
+   "intro": "Several of this week's stories ask who checks the checkers. METR got 85% of its first test attacks past Anthropic's agent monitors, and OpenAI traced most of its training pauses to faulty monitoring. Meanwhile Claude Opus 5.6 arrived with filters that send some research to an older model."
+  }
+ }
+}

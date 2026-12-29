@@ -1,0 +1,494 @@
+{
+ "issue": "2026-12-28",
+ "peer_picks": 75,
+ "printed": 11,
+ "ranked_low": [
+  {
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "score": 0.649,
+   "rank": 73
+  },
+  {
+   "url": "https://openai.com/index/openai-safety-cases-update",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "An update on OpenAI’s approach to safety cases",
+   "score": 0.64,
+   "rank": 82
+  },
+  {
+   "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Hardening Neural Networks for Space",
+   "score": 0.618,
+   "rank": 109
+  },
+  {
+   "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Tools for building a golden library for all of mathematics",
+   "score": 0.608,
+   "rank": 121
+  },
+  {
+   "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "OSS Scanner: Early results and updates",
+   "score": 0.587,
+   "rank": 152
+  },
+  {
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Updating Claude’s constitution",
+   "score": 0.565,
+   "rank": 182
+  },
+  {
+   "url": "https://latent.space/p/goodfire-2/",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+   "score": 0.561,
+   "rank": 190
+  },
+  {
+   "url": "https://openai.com/index/animating-worlds",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Animating worlds",
+   "score": 0.543,
+   "rank": 217
+  },
+  {
+   "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Transforming raw NMR spectra into precise molecular structures",
+   "score": 0.532,
+   "rank": 234
+  },
+  {
+   "url": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Taming Reward Seeking in Inkling 2 Small and Mini",
+   "score": 0.514,
+   "rank": 256
+  },
+  {
+   "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Cohere and Aleph Alpha complete business combination, creating a global sovereign AI powerhouse",
+   "score": 0.499,
+   "rank": 278
+  },
+  {
+   "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+   "peers": [
+    "tldr_ai"
+   ],
+   "title": "Making sense of Anthropic's crypto dump",
+   "score": 0.307,
+   "rank": 407
+  }
+ ],
+ "not_collected": [
+  {
+   "url": "2027-predictions-from-x-wvdd.pages.grok.bot",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "antigravity.google/blog/antigravity-mobile",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "arcprize.org/arc-agi/3",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "artificialanalysis.ai/articles/deeprsi-v1-1",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "arxiv.org/abs/2612.32598",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "axios.com/2026/12/23/ai-encryption-survival-clock",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "benenewton.com/blog/call-mcp-server-from-server-code",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "blog.aifutures.org/p/brake-before-reaching-the-cliff",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "bloomberg.com/news/articles/2026-12-22/china-s-scrappy-ai-industry-rewires-for-a-world-without-nvidia-chips",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "calcalistech.com/ctechnews/article/j6x196lwk",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "cimeister.github.io/blog/in-scaling-we-trust",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "claude.com/changelog/projects-can-message-each-other",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "cnbc.com/2026/12/21/amazon-instinct-ai-agent.html",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "counterfactual.blog/p/this-is-the-rsi-graph",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "deploymentsafety.openai.com/sound",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "developer.ant-ling.com/en/blogs/ling-3.3-flash",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "dewanahmed.com/sandboxes-permission-model",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "epoch.ai/latest/nvidia-rubin-ai-compute-buildout",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "fireworks.ai/blog/flex-spot-generally-available",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "github.com/anomalyco/bloodshot",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "github.com/deepseek-ai/3fs",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "github.com/google/gnm",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "ianbarber.blog/2026/12/21/llms-do-lossy-lookups",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "ideas.imbue.com/p/who-does-your-ai-serve",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "langchain.com/blog/how-current-models-misbehave",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "lesswrong.com/posts/awcyr5tef4xhrzrna/dec-20-23-2026-business-as-usual",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "lesswrong.com/posts/ckhux8gryi6qbarah/trying-to-recreate-openai-s-eim-1-incident-with-gpt-6-3",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "lesswrong.com/posts/gfghcwrpjjxdapgkk/o-my-god",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "lesswrong.com/posts/nca3mpzbfhepfrmcd/a-model-denied-knowing-the-answer-but-its-activations-seem",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "lesswrong.com/posts/yzrm9se4cnawtrnrc/please-be-careful-with-the-band-aids",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "nautil.us/a-biologist-on-collaborating-with-anthropic-on-the-claude-conjectures-1287909",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "openrouter.ai/blog/announcements/tee-encrypted-inference",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "pangram.com/research/model-card/pangram-4-2",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "primeintellect.ai/pretraining",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "pydantic.dev/articles/trustworthy-agent-primitives",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "quantamagazine.org/the-year-mathematics-changed-forever-20261223",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "rameznaam.com/p/anthropics-new-ai-research-data-looks",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "scmp.com/tech/tech-war/article/3378811/chinese-ai-developers-tailor-models-domestic-chips-us-curbs-tighten",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "testingcatalog.com/spacexsi-testing-linear-bots-support-for-grok-bot",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "threadreaderapp.com/thread/2136222634945790377.html",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "threadreaderapp.com/thread/2136543791209455758.html",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "vals.ai/research/hand-built-language-model",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+   "peers": [
+    "tldr_ai"
+   ]
+  },
+  {
+   "url": "vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+   "peers": [
+    "tldr_ai"
+   ]
+  }
+ ],
+ "coverage": 0.307,
+ "failed": [],
+ "gaps": [
+  [
+   "lesswrong.com",
+   5
+  ],
+  [
+   "github.com",
+   3
+  ],
+  [
+   "techcrunch.com",
+   2
+  ],
+  [
+   "testingcatalog.com",
+   2
+  ],
+  [
+   "threadreaderapp.com",
+   2
+  ],
+  [
+   "vercel.com",
+   2
+  ],
+  [
+   "2027-predictions-from-x-wvdd.pages.grok.bot",
+   1
+  ],
+  [
+   "about.fb.com",
+   1
+  ],
+  [
+   "antigravity.google",
+   1
+  ],
+  [
+   "arcprize.org",
+   1
+  ],
+  [
+   "artificialanalysis.ai",
+   1
+  ],
+  [
+   "arxiv.org",
+   1
+  ]
+ ],
+ "hit_urls": [
+  "anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson",
+  "epoch.ai/data-insights/laptop-open-models-eci-gap",
+  "fermionresearch.com/research/neutrino-2",
+  "github.com/tencent-hunyuan/hy4.1-flash",
+  "kimi.ai/blog/kimi-k3-2-flash",
+  "metr.org/blog/2026-12-22-anthropic-control-assessment",
+  "mistral.ai/news/mistral-discovery",
+  "openai.com/index/introducing-gpt-6-2-cyber",
+  "openai.com/index/surprising-agent-behavior-in-eim1",
+  "openai.com/index/voyager"
+ ]
+}

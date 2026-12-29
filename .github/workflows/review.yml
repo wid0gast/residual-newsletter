@@ -1,0 +1,39 @@
+name: Weekly review
+
+on:
+  schedule:
+    - cron: "23 9 * * 4"     # Thursday, once peer newsletters have covered the same week
+  workflow_dispatch:
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - run: pip install --require-hashes -r requirements.lock && pip install --no-deps -e .
+      - name: Compare with human editors and update source trust
+        run: python -m residual audit > review.md
+      - name: Save what was learned
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits data/state.json
+          git diff --cached --quiet || { git commit -m "Weekly review"; git pull --rebase; git push; }
+      - run: gh issue create --title "Review of the week, $(date -u +%F)" --body-file review.md

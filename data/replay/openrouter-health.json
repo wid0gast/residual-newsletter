@@ -1,0 +1,354 @@
+[
+ {
+  "id": "openai",
+  "ok": true,
+  "fetched": 1545,
+  "in_window": 12,
+  "newest": "2026-12-29T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "anthropic_news",
+  "ok": true,
+  "fetched": 301,
+  "in_window": 3,
+  "newest": "2026-12-21T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "anthropic_research",
+  "ok": true,
+  "fetched": 220,
+  "in_window": 4,
+  "newest": "2026-12-23T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "anthropic_eng",
+  "ok": true,
+  "fetched": 30,
+  "in_window": 0,
+  "newest": "2026-11-25T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "anthropic_red",
+  "ok": true,
+  "fetched": 44,
+  "in_window": 1,
+  "newest": "2026-12-22T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "deepmind",
+  "ok": true,
+  "fetched": 100,
+  "in_window": 2,
+  "newest": "2026-12-27T14:50:31+00:00",
+  "error": null
+ },
+ {
+  "id": "google_ai",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 0,
+  "newest": "2026-12-18T16:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "google_research",
+  "ok": true,
+  "fetched": 100,
+  "in_window": 2,
+  "newest": "2026-12-23T15:21:00+00:00",
+  "error": null
+ },
+ {
+  "id": "google_dev",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 3,
+  "newest": "2026-12-22T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "meta",
+  "ok": true,
+  "fetched": 88,
+  "in_window": 0,
+  "newest": "2026-07-27T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "mistral",
+  "ok": true,
+  "fetched": 102,
+  "in_window": 1,
+  "newest": "2026-12-22T12:00:42+00:00",
+  "error": null
+ },
+ {
+  "id": "cohere",
+  "ok": true,
+  "fetched": 439,
+  "in_window": 2,
+  "newest": "2026-12-23T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "huggingface",
+  "ok": true,
+  "fetched": 100,
+  "in_window": 2,
+  "newest": "2026-12-21T18:12:39+00:00",
+  "error": null
+ },
+ {
+  "id": "microsoft_research",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 0,
+  "newest": "2026-12-14T17:01:03+00:00",
+  "error": null
+ },
+ {
+  "id": "nvidia",
+  "ok": true,
+  "fetched": 100,
+  "in_window": 0,
+  "newest": "2026-12-18T17:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "aisi",
+  "ok": true,
+  "fetched": 100,
+  "in_window": 0,
+  "newest": "2026-12-10T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "metr",
+  "ok": true,
+  "fetched": 118,
+  "in_window": 3,
+  "newest": "2026-12-22T08:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "epoch",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 0,
+  "newest": "2026-12-18T18:42:55+00:00",
+  "error": null
+ },
+ {
+  "id": "goodfire",
+  "ok": true,
+  "fetched": 53,
+  "in_window": 1,
+  "newest": "2026-12-23T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "transluce",
+  "ok": true,
+  "fetched": 43,
+  "in_window": 0,
+  "newest": "2026-12-18T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "far",
+  "ok": true,
+  "fetched": 66,
+  "in_window": 0,
+  "newest": "2026-10-07T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "bair",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 2,
+  "newest": "2026-12-21T21:30:00+00:00",
+  "error": null
+ },
+ {
+  "id": "hf_papers",
+  "ok": true,
+  "fetched": 230,
+  "in_window": 230,
+  "newest": "2026-12-25T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "hf_trending",
+  "ok": true,
+  "fetched": 69,
+  "in_window": 17,
+  "newest": "2026-12-28T14:18:33+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_vllm",
+  "ok": true,
+  "fetched": 3,
+  "in_window": 1,
+  "newest": "2026-12-25T10:21:27+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_transformers",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 0,
+  "newest": "2026-12-11T15:39:17+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_sglang",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 2,
+  "newest": "2026-12-22T07:54:02+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_pytorch",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 0,
+  "newest": "2026-12-17T17:10:21+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_ollama",
+  "ok": true,
+  "fetched": 4,
+  "in_window": 1,
+  "newest": "2026-12-25T00:38:52+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_trl",
+  "ok": true,
+  "fetched": 9,
+  "in_window": 0,
+  "newest": "2026-12-09T12:48:44+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_mlx",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 1,
+  "newest": "2026-12-22T07:29:19+00:00",
+  "error": null
+ },
+ {
+  "id": "gh_modelcontextprotocol",
+  "ok": true,
+  "fetched": 8,
+  "in_window": 0,
+  "newest": "2026-07-28T16:48:26+00:00",
+  "error": null
+ },
+ {
+  "id": "vllm_blog",
+  "ok": true,
+  "fetched": 50,
+  "in_window": 4,
+  "newest": "2026-12-29T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "ollama_blog",
+  "ok": true,
+  "fetched": 64,
+  "in_window": 0,
+  "newest": "2026-11-16T00:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "willison",
+  "ok": true,
+  "fetched": 30,
+  "in_window": 18,
+  "newest": "2026-12-27T12:25:25+00:00",
+  "error": null
+ },
+ {
+  "id": "interconnects",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 0,
+  "newest": "2026-12-19T14:24:43+00:00",
+  "error": null
+ },
+ {
+  "id": "raschka",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 2,
+  "newest": "2026-12-21T23:10:40+00:00",
+  "error": null
+ },
+ {
+  "id": "latent_space",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 8,
+  "newest": "2026-12-28T15:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "hamel",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 0,
+  "newest": "2026-12-17T08:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "zvi",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 7,
+  "newest": "2026-12-28T12:49:35+00:00",
+  "error": null
+ },
+ {
+  "id": "lesswrong",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 1,
+  "newest": "2026-12-24T04:31:51+00:00",
+  "error": null
+ },
+ {
+  "id": "techcrunch",
+  "ok": true,
+  "fetched": 20,
+  "in_window": 14,
+  "newest": "2026-12-28T22:30:28+00:00",
+  "error": null
+ },
+ {
+  "id": "mit_tr",
+  "ok": true,
+  "fetched": 10,
+  "in_window": 5,
+  "newest": "2026-12-24T10:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "hn",
+  "ok": true,
+  "fetched": 327,
+  "in_window": 327,
+  "newest": "2026-12-27T23:05:55+00:00",
+  "error": null
+ }
+]

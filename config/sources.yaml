@@ -1,0 +1,163 @@
+# Every source the newsletter reads. Add one by adding a line.
+#   trust     editorial prior from 0 to 1; the learning loop moves it by at most settings.learning.max_shift
+#   profiles  "live" is production. "mirror" uses only GitHub-hosted copies, for backtests and locked-down networks
+#   domains   lets a lab's own post keep the lab's trust when it reaches us through an aggregator
+sources:
+# Labs: primary documents. Labs without a feed of their own come from a community project that scrapes them hourly.
+  - {id: openai, name: "OpenAI", kind: lab, adapter: rss, trust: 0.85, profiles: [live, mirror], domains: [openai.com, developers.openai.com],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_main.xml"}
+  - {id: anthropic_news, name: "Anthropic", kind: lab, adapter: rss, trust: 0.85, profiles: [live, mirror], domains: [anthropic.com, claude.com, claude.dev, alignment.anthropic.com],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"}
+  - {id: anthropic_research, name: "Anthropic Research", kind: lab, adapter: rss, trust: 0.85, profiles: [live, mirror],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml"}
+  - {id: anthropic_eng, name: "Anthropic Engineering", kind: lab, adapter: rss, trust: 0.85, profiles: [live, mirror],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"}
+  - {id: anthropic_red, name: "Anthropic Red Team", kind: lab, adapter: rss, trust: 0.8, profiles: [live, mirror],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_red.xml"}
+  - {id: deepmind, name: "Google DeepMind", kind: lab, adapter: rss, trust: 0.85, profiles: [live], domains: [deepmind.google],
+     url: "https://deepmind.google/blog/rss.xml"}
+  - {id: google_ai, name: "Google", kind: lab, adapter: rss, trust: 0.8, profiles: [live], domains: [blog.google],
+     url: "https://blog.google/innovation-and-ai/rss/"}
+  - {id: google_research, name: "Google Research", kind: lab, adapter: rss, trust: 0.8, profiles: [live], domains: [research.google],
+     url: "https://research.google/blog/rss/"}
+  - {id: google_dev, name: "Google Developers", kind: lab, adapter: rss, trust: 0.65, profiles: [live, mirror], domains: [developers.googleblog.com],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_google_ai.xml"}
+  - {id: meta, name: "Meta AI", kind: lab, adapter: rss, trust: 0.8, profiles: [live, mirror], domains: [ai.meta.com, research.meta.ai],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml"}
+  - {id: mistral, name: "Mistral AI", kind: lab, adapter: rss, trust: 0.8, profiles: [live, mirror], domains: [mistral.ai],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml"}
+  - {id: cohere, name: "Cohere", kind: lab, adapter: rss, trust: 0.65, profiles: [live, mirror], domains: [cohere.com],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml"}
+  - {id: huggingface, name: "Hugging Face", kind: lab, adapter: rss, trust: 0.7, profiles: [live], domains: [huggingface.co/blog],
+     url: "https://huggingface.co/blog/feed.xml"}
+  - {id: microsoft_research, name: "Microsoft Research", kind: lab, adapter: rss, trust: 0.65, profiles: [live],
+     url: "https://www.microsoft.com/en-us/research/feed/"}
+  - {id: nvidia, name: "NVIDIA Developer", kind: lab, adapter: rss, trust: 0.6, profiles: [live], domains: [developer.nvidia.com],
+     url: "https://developer.nvidia.com/blog/feed"}
+
+# Independent safety, interpretability and evaluation groups
+  - {id: aisi, name: "UK AI Security Institute", kind: research, adapter: rss, trust: 0.8, profiles: [live, mirror], domains: [aisi.gov.uk],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_aisi.xml"}
+  - {id: metr, name: "METR", kind: research, adapter: rss, trust: 0.85, profiles: [live], domains: [metr.org],
+     url: "https://metr.org/feed.xml"}
+  - {id: epoch, name: "Epoch AI", kind: analysis, adapter: rss, trust: 0.8, profiles: [live], domains: [epoch.ai],
+     url: "https://epochai.substack.com/feed"}
+  - {id: goodfire, name: "Goodfire", kind: research, adapter: rss, trust: 0.7, profiles: [live, mirror], domains: [goodfire.com, goodfire.ai],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_goodfire.xml"}
+  - {id: transluce, name: "Transluce", kind: research, adapter: rss, trust: 0.7, profiles: [live, mirror], domains: [transluce.org],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_transluce.xml"}
+  - {id: far, name: "FAR.AI", kind: research, adapter: rss, trust: 0.65, profiles: [live, mirror], domains: [far.ai],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_far_ai.xml"}
+  - {id: bair, name: "Berkeley AI Research", kind: research, adapter: rss, trust: 0.75, profiles: [live], domains: [bair.berkeley.edu],
+     url: "https://bair.berkeley.edu/blog/feed.xml"}
+
+# Papers: what practitioners upvoted, not the full arXiv firehose
+  - {id: hf_papers, name: "Hugging Face Daily Papers", kind: paper, adapter: hf_daily, trust: 0.6, profiles: [live],
+     url: "https://huggingface.co/api/daily_papers"}
+  - {id: hf_papers_mirror, name: "Hugging Face Daily Papers", kind: paper, adapter: hf_mirror, trust: 0.6, profiles: [mirror],
+     url: "https://raw.githubusercontent.com/AtharvaDomale/Daily-HuggingFace-AI-Papers/HEAD/data/daily/{d}.json"}
+
+# Weights and code. github_new is off: in three weeks of evaluation no editor picked a single one of its
+# repositories, and star counts of brand-new repositories are easily inflated. Good ones still arrive via HN.
+  - {id: hf_trending, name: "Hugging Face models", kind: model, adapter: hf_models, trust: 0.5, profiles: [live],
+     url: "https://huggingface.co/api/models"}
+  - {id: github_new, enabled: false, name: "GitHub", kind: repo, adapter: github_search, trust: 0.45, profiles: [live, mirror], topics: [llm, ai-agents, machine-learning, mcp], min_stars: 500, lookback_days: 7,
+     url: "https://api.github.com/search/repositories"}
+  - {id: gh_vllm, name: "vllm-project/vllm", kind: release, adapter: rss, trust: 0.75, profiles: [live, mirror],
+     url: "https://github.com/vllm-project/vllm/releases.atom"}
+  - {id: gh_transformers, name: "huggingface/transformers", kind: release, adapter: rss, trust: 0.75, profiles: [live, mirror],
+     url: "https://github.com/huggingface/transformers/releases.atom"}
+  - {id: gh_sglang, name: "sgl-project/sglang", kind: release, adapter: rss, trust: 0.7, profiles: [live, mirror],
+     url: "https://github.com/sgl-project/sglang/releases.atom"}
+  - {id: gh_pytorch, name: "pytorch/pytorch", kind: release, adapter: github_releases, trust: 0.8, profiles: [live, mirror],
+     url: "https://api.github.com/repos/pytorch/pytorch/releases"}     # its Atom feed holds only build tags
+  - {id: gh_ollama, name: "ollama/ollama", kind: release, adapter: rss, trust: 0.6, profiles: [live, mirror],
+     url: "https://github.com/ollama/ollama/releases.atom"}
+  - {id: gh_trl, name: "huggingface/trl", kind: release, adapter: rss, trust: 0.6, profiles: [live, mirror],
+     url: "https://github.com/huggingface/trl/releases.atom"}
+  - {id: gh_mlx, name: "ml-explore/mlx", kind: release, adapter: rss, trust: 0.65, profiles: [live, mirror],
+     url: "https://github.com/ml-explore/mlx/releases.atom"}
+  - {id: gh_modelcontextprotocol, name: "modelcontextprotocol/modelcontextprotocol", kind: release, adapter: rss, trust: 0.7, profiles: [live, mirror],
+     url: "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom"}
+  - {id: vllm_blog, name: "vLLM", kind: lab, adapter: rss, trust: 0.7, profiles: [live], domains: [vllm.ai],
+     url: "https://vllm.ai/blog/rss.xml"}
+  - {id: ollama_blog, name: "Ollama", kind: lab, adapter: rss, trust: 0.55, profiles: [live, mirror],
+     url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml"}
+
+# Independent analysis
+  - {id: willison, name: "Simon Willison", kind: analysis, adapter: rss, trust: 0.75, profiles: [live], domains: [simonwillison.net],
+     url: "https://simonwillison.net/atom/everything/"}
+  - {id: interconnects, name: "Interconnects", kind: analysis, adapter: rss, trust: 0.75, profiles: [live], domains: [interconnects.ai],
+     url: "https://www.interconnects.ai/feed"}
+  - {id: raschka, name: "Ahead of AI", kind: analysis, adapter: rss, trust: 0.75, profiles: [live], domains: [magazine.sebastianraschka.com, sebastianraschka.com],
+     url: "https://magazine.sebastianraschka.com/feed"}
+  - {id: latent_space, name: "Latent Space", kind: analysis, adapter: rss, trust: 0.65, profiles: [live], domains: [latent.space],
+     url: "https://www.latent.space/feed"}
+  - {id: hamel, name: "Hamel Husain", kind: analysis, adapter: rss, trust: 0.7, profiles: [live], domains: [hamel.dev],
+     url: "https://hamel.dev/index.xml"}
+  - {id: zvi, name: "Zvi Mowshowitz", kind: analysis, adapter: rss, trust: 0.6, profiles: [live], domains: [thezvi.substack.com, thezvi.wordpress.com],
+     url: "https://thezvi.substack.com/feed"}
+  - {id: vals, name: "Vals AI", kind: research, adapter: rss, trust: 0.7, profiles: [live], domains: [vals.ai],
+     url: "https://www.vals.ai/blogs/rss.xml"}
+  - {id: meta_eng, name: "Meta Engineering", kind: lab, adapter: rss, trust: 0.65, profiles: [live], domains: [engineering.fb.com],
+     url: "https://engineering.fb.com/category/ml-applications/feed/"}
+  - {id: ianbarber, name: "Ian Barber", kind: analysis, adapter: rss, trust: 0.6, profiles: [live], domains: [ianbarber.blog],
+     url: "https://ianbarber.blog/feed/"}
+  - {id: lesswrong, name: "LessWrong curated", kind: analysis, adapter: rss, trust: 0.55, profiles: [live], domains: [lesswrong.com],
+     url: "https://www.lesswrong.com/feed.xml?view=curated-rss"}
+
+# Reporting
+  - {id: techcrunch, name: "TechCrunch", kind: press, adapter: rss, trust: 0.5, profiles: [live], domains: [techcrunch.com],
+     url: "https://techcrunch.com/category/artificial-intelligence/feed/"}
+  - {id: mit_tr, name: "MIT Technology Review", kind: press, adapter: rss, trust: 0.65, profiles: [live], domains: [technologyreview.com],
+     url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"}
+
+# Community attention
+  - {id: hn, name: "Hacker News", kind: community, adapter: hn_algolia, trust: 0.45, profiles: [live], min_points: 100,
+     url: "https://hn.algolia.com/api/v1/search"}
+  - {id: hn_index, name: "Hacker News", kind: community, adapter: hn_index, trust: 0.45, profiles: [mirror],
+     url: "https://raw.githubusercontent.com/tamnd/hn-daily-index/HEAD/data/{d:%Y}/{d:%m}/{d:%d}.json"}
+
+# Labs with no usable feed. When their own pages reach us through an aggregator, they still count as the origin, with
+# the trust set in settings.rank.first_party_trust. Uploads to Hugging Face count as news on their own only if they
+# come from an account listed here. Anyone else's upload needs somebody to have noticed it.
+first_party:
+  thinkingmachines.ai: Thinking Machines
+  kimi.ai: Moonshot AI
+  moonshot.ai: Moonshot AI
+  z.ai: Z.ai
+  qwen.ai: Qwen
+  deepseek.com: DeepSeek
+  minimax.io: MiniMax
+  x.ai: xAI
+  allenai.org: Ai2
+  openrouter.ai: OpenRouter
+  primeintellect.ai: Prime Intellect
+  perplexity.ai: Perplexity
+  microsoft.ai: Microsoft AI
+  liquid.ai: Liquid AI
+  huggingface.co/zai-org: Z.ai
+  huggingface.co/deepseek-ai: DeepSeek
+  huggingface.co/moonshotai: Moonshot AI
+  huggingface.co/mistralai: Mistral AI
+  huggingface.co/Qwen: Qwen
+  huggingface.co/MiniMaxAI: MiniMax
+  huggingface.co/tencent: Tencent
+  huggingface.co/inclusionAI: Ant Group
+  huggingface.co/openai: OpenAI
+  huggingface.co/google: Google
+  huggingface.co/facebook: Meta AI
+  huggingface.co/meta-llama: Meta AI
+  huggingface.co/nvidia: NVIDIA
+  huggingface.co/microsoft: Microsoft
+  huggingface.co/allenai: Ai2
+  huggingface.co/thinkingmachines: Thinking Machines
+  huggingface.co/PrimeIntellect: Prime Intellect
+  huggingface.co/ibm-granite: IBM
+  huggingface.co/CohereLabs: Cohere
+
+# Newsletters edited by people. Never used to choose stories, only to measure what we missed (`residual audit`).
+peers:
+  - {id: tldr_ai, name: TLDR AI, pages: "https://tldr.tech/ai/{d}"}
+  - {id: import_ai, name: Import AI, feed: "https://importai.substack.com/feed"}
+  - {id: lwiai, name: Last Week in AI, feed: "https://lastweekin.ai/feed"}

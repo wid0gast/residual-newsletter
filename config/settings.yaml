@@ -1,0 +1,65 @@
+newsletter:
+  name: Residual
+  tagline: What is left of the week's AI news once the hype is subtracted.
+  site_url: ""          # set by RESIDUAL_SITE_URL, or derived from the GitHub repository
+  from_name: Residual
+
+schedule:
+  window_days: 7        # an issue dated Monday covers the previous Monday to Sunday, UTC
+
+cluster:
+  threshold: 0.42       # chosen by reading every merge it makes on five stored sets, see docs/EVALUATION.md
+  max_days: 4
+  launch_threshold: 0.25    # commentary that names a new model and its version joins the launch more easily
+
+rank:
+  weights:              # relative; they are normalized. Tuned by `residual tune`, applied by a person.
+    trust: 0.22
+    attention: 0.22
+    corroboration: 0.16
+    fit: 0.20
+    evidence: 0.10
+    novelty: 0.10
+  quotas: {models: 4, papers: 3, tools: 4, stakes: 3}
+  links: 8
+  links_per_section: 3
+  max_per_publisher: 2  # full entries; one more may appear in the short list
+  min_score: 0.50           # a thin week gives a short issue, not a padded one
+  min_fit: 0.40             # below this a story is filler, or its feed says too little to tell
+  unclear_fit: 0.30         # no build-related words at all scores 0.35. Such a story gets in only if it was widely
+  unclear_needs_attention: 0.70                                                       # noticed
+  sameness_penalty: 0.25    # taken off a story's score, times its similarity to the closest story already chosen
+  first_party_trust: 0.70   # for the labs listed under first_party in sources.yaml
+  min_evidence_chars: 160   # a personal post needs at least this much text in the feed
+  min_text_chars: 400       # and any full entry this much source text, or the next story takes its place
+
+claude:                 # only with "build --writer claude", which my-week.sh uses
+  model: sonnet         # or opus, or a full model name
+  max_calls: 40
+  timeout: 240          # seconds for one answer
+
+writer:
+  max_calls: 40         # OpenRouter allows 50 free requests a day without credit; stay under it
+  keep_in_reserve: 2    # of the daily requests that OpenRouter reports as left
+  max_calls_per_day: 48 # our own count, used when OpenRouter does not report one. Needs RESIDUAL_TRACE
+  min_seconds_between_calls: 3.2     # 20 requests a minute
+  max_source_chars: 24000
+  prefer:               # first match among the models that are free *today*; the list is fetched live
+    - "^nvidia/nemotron-3-ultra"      # large, fast, and can answer without thinking first
+    - "^z-ai/glm-"
+    - "^prime-intellect/intellect-"
+    - "^nvidia/nemotron-3\\.5-(super|lightning)"
+    - "^google/gemma-4"
+    - "^(qwen|deepseek|moonshotai|openai|mistralai|meta)"
+  avoid: "decider|decision|toolcall|raven|guard|safety|embed|lyria|uncensored|coder|flint|particle|1\\.7b|nano"
+  min_context: 32000
+
+gate:                   # an issue that fails any of these is held, and an alert is raised
+  min_stories: 6
+  min_publishers: 4
+  max_html_bytes: 100000          # Gmail clips messages at about 102 KB
+  min_healthy_sources: 0.6
+
+learning:
+  prior_strength: 20    # how many observations it takes to move a source halfway from its editorial prior
+  max_shift: 0.2        # and the furthest it may ever move

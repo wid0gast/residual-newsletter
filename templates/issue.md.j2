@@ -1,0 +1,53 @@
+{% macro entry(s) %}
+### [{{ s.copy.headline | md }}]({{ s.lead.url }})
+
+*{{ basis(s) | md }}*
+
+{% if s.written_by == 'excerpt' %}
+From the source: “{{ s.copy.what | md }}”
+{% else %}
+{{ s.copy.what | md }}
+
+**Why it matters.** {{ s.copy.why | md }}
+{% if s.copy.caveat %}
+
+**Caveat.** {{ s.copy.caveat | md }}
+{% endif %}
+{% endif %}
+
+[Read the source]({{ s.lead.url }}){% for label, url in further(s) %}, [{{ label }}]({{ url }}){% endfor %}{% if vote %}, [useful]({{ vote(s, 'up') }}), [not useful]({{ vote(s, 'down') }}){% endif %}
+
+
+{% endmacro %}
+{% if issue.correction %}
+**Correction.** {{ issue.correction | md }}
+
+{% endif %}
+{% if issue.intro %}
+{{ issue.intro | md }}
+
+{% endif %}
+{{ entry(lead) }}
+{% for label, group in sections %}
+## {{ label }}
+
+{% for s in group %}{{ entry(s) }}{% endfor %}
+{% endfor %}
+{% if pick %}
+## The residual
+
+The best story that few people noticed: the most merit among the less popular ones not covered above.
+
+{{ entry(pick) }}
+{% endif %}
+{% if links %}
+## Also this week
+
+{% for s in links %}
+- [{{ s.lead.title | md }}]({{ s.lead.url }}), {{ s.lead.publisher | md }}
+{% endfor %}
+
+{% endif %}
+---
+
+Written by a program from {{ thousands(issue.stats['items']) }} items. Numbers, names and quotes were checked against the sources by code, not by a person. “Why it matters” is the model’s inference. [See every story considered and how it scored]({{ url }}).

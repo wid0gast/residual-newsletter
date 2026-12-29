@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ n.name }}</title>
+<meta name="description" content="{{ n.tagline }}">
+<link rel="stylesheet" href="site.css">
+<link rel="alternate" type="application/rss+xml" title="{{ n.name }}" href="feed.xml">
+</head>
+<body>
+<header class="mast">
+  <h1 class="wordmark">{{ n.name }}</h1>
+  <p class="tagline">{{ n.tagline }}</p>
+  <p class="dates">Every Monday, for people who build, study or evaluate AI. {% if subscribe %}<a href="{{ subscribe }}">Subscribe by email</a> or <a href="feed.xml">by RSS</a>.{% else %}<a href="feed.xml">Subscribe by RSS</a>.{% endif %}</p>
+</header>
+<main>
+  {% for i in issues %}
+  <article class="entry">
+    <h2><a href="{{ i.date }}/index.html">{{ i.date | longday }}</a></h2>
+    <p>{{ i.intro or i.lead_headline }}</p>
+  </article>
+  {% else %}
+  <p>The first issue has not been published yet.</p>
+  {% endfor %}
+</main>
+</body>
+</html>

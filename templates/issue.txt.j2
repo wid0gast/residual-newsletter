@@ -1,0 +1,46 @@
+{% macro entry(s) %}
+{{ s.copy.headline }}
+{{ basis(s) }}
+{% if s.written_by == 'excerpt' %}
+From the source: "{{ s.copy.what }}"
+{% else %}
+{{ s.copy.what }}
+Why it matters: {{ s.copy.why }}
+{% if s.copy.caveat %}
+Caveat: {{ s.copy.caveat }}
+{% endif %}
+{% endif %}
+{{ s.lead.url }}
+
+{% endmacro %}
+{{ n.name }}, {{ issue.date | longday }}
+{{ url }}
+
+{% if issue.correction %}
+Correction. {{ issue.correction }}
+
+{% endif %}
+{% if issue.intro %}
+{{ issue.intro }}
+
+{% endif %}
+{{ entry(lead) }}
+{% for label, group in sections %}
+== {{ label }} ==
+
+{% for s in group %}{{ entry(s) }}{% endfor %}
+{% endfor %}
+{% if pick %}
+== The residual ==
+The best story that few people noticed: the most merit among the less popular ones not covered above.
+
+{{ entry(pick) }}
+{% endif %}
+{% if links %}
+== Also this week ==
+
+{% for s in links %}
+{{ s.lead.title }} ({{ s.lead.publisher }})
+{{ s.lead.url }}
+{% endfor %}
+{% endif %}
