@@ -27,7 +27,7 @@ For a small test list instead, set `RESIDUAL_CHANNEL` to `smtp` and add the secr
 | When (UTC) | What happens |
 |---|---|
 | Monday 12:17 | Build, publish, send |
-| Monday 15:47 | Second attempt. Does nothing if the first worked. If no model answered the first time, that issue was held, and this run writes it or publishes excerpts |
+| Monday 15:47 | Second attempt. Does nothing if the first worked. If no model answered the first time, or Hacker News was down, that issue was held, and this run writes it or publishes excerpts |
 | Thursday 09:23 | Review: compare with human editors, read votes, adjust source trust, open a report |
 
 The Thursday report is the only thing a person needs to read. Allow ten minutes: add sources it suggests, and remove feeds that have gone quiet.

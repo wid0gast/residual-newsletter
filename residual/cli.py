@@ -21,6 +21,7 @@ from .sources import collect
 from .write import write_issue
 
 log = logging.getLogger("residual")
+NO_VOTES = "Hacker News did not answer, and its votes feed the ranking; the next run tries again, and then publishes what it has"
 NO_WRITER = "no model wrote anything; the next run tries again, and then publishes what it has"
 
 
@@ -164,6 +165,10 @@ def build(a: argparse.Namespace) -> int:
     issue["held"] = gate(issue, cfg, render.email_html(issue) if chosen else "")
     if a.wait_for_model and stories_without_model(issue) and NO_WRITER not in earlier:
         issue["held"].append(NO_WRITER)
+    if any(h["id"] == "hn" and not h["ok"] for h in health):
+        log.warning("Hacker News did not answer, so this ranking has no votes from it")
+        if a.wait_for_model and NO_VOTES not in earlier:
+            issue["held"].append(NO_VOTES)
     config.save(target, json.dumps(issue, ensure_ascii=False, indent=1))
     log.info("wrote %s: %d entries, %d excerpts, %d model calls", target, len(chosen), issue["stats"]["excerpts"],
              issue["stats"]["calls"])
@@ -185,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--writer", default="openrouter", choices=["openrouter", "claude"],
                    help="free OpenRouter models, or the Claude Code on this computer")
     b.add_argument("--no-llm", action="store_true", help="print the publishers' own words only")
-    b.add_argument("--wait-for-model", action="store_true", help="hold the first attempt if no model wrote anything")
+    b.add_argument("--wait-for-model", action="store_true", help="hold the first attempt if no model wrote anything, or Hacker News was down")
     b.add_argument("--dry-run", action="store_true", help="show the selection and stop")
     b.add_argument("--force", action="store_true")
     b.add_argument("--items", help="use saved items instead of the network")

@@ -6,6 +6,8 @@ It is written for AI engineers, researchers and students. In statistics, a resid
 
 **Start here:** open [`example/2026-12-28/index.html`](example/2026-12-28/index.html) to read the first issue, which covers December 21 to 27, 2026. The email version sits next to it.
 
+**Read it online:** [wid0gast.github.io/residual-newsletter](https://wid0gast.github.io/residual-newsletter/)
+
 **On GitHub:** [github.com/wid0gast/residual-newsletter](https://github.com/wid0gast/residual-newsletter). Work done after the deadline will appear there.
 
 | Read this | To find out |
@@ -93,7 +95,8 @@ data/replay/   saved inputs and answers that rebuild the first issue exactly
 
 ## Known limits
 
-- **Some parts have been tested only against simulated services:** Buttondown and SMTP delivery, and the scheduled workflows. They need accounts. The workflow's build, retry and site steps were run on a local copy of the repository, but never on GitHub itself, where only the tests have run. The first run of each should be watched. Collection and writing have run live.
+- **Email has been tested only against simulated services.** Buttondown and SMTP need accounts, so watch the first delivery.
+- **The weekly schedule has not fired yet.** The newsletter workflow was started by hand on GitHub on December 29, 2026. It installed, built and published the site above. The issue already existed, so that run did not collect or write one. Collecting and writing have run live on a laptop.
 - **Free models are often busy.** On the day of the first run, three of the four models we preferred were refusing requests. The next one down wrote the issue.
 - **The checker cannot catch every error.** In a test with planted errors it caught 97% of wrong names and 88% of wrong digits, but only 62% of swapped numbers. It often misses a true number attached to the wrong claim and a "not" lost in rephrasing, and it cannot see a misleading omission or a weak inference. Reading the published issue against its sources found two errors it had passed. The model rewrote both passages, but the scheduled run has nobody to notice. "Why it matters" is therefore labeled as the model's inference.
 - **The evaluation is small.** Ten live weeks with 11 to 24 matching stories each, mostly from one peer newsletter.

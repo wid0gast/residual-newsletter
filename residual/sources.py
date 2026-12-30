@@ -4,6 +4,7 @@ from __future__ import annotations
 import calendar
 import logging
 import re
+import time
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -205,6 +206,12 @@ def collect(sources: list[dict], http: Http, since: datetime, until: datetime) -
         return kept, health
 
     with ThreadPoolExecutor(8) as pool:
-        results = list(pool.map(run, [s for s in sources if s.get("enabled", True)]))
+        live = [s for s in sources if s.get("enabled", True)]
+        results = list(pool.map(run, live))
+        # Most failures are a site that was busy for a moment, so each gets another chance once the rest are done.
+        if failed := [n for n, (_, h) in enumerate(results) if not h["ok"]]:
+            time.sleep(0 if http._offline else 20)
+            for n, again in zip(failed, pool.map(run, [live[n] for n in failed]), strict=True):
+                results[n] = again
     unique = {(i.source, url_key(i.url)): i for got, _ in results for i in sorted(got, key=lambda x: x.when, reverse=True)}
     return list(unique.values()), [h for _, h in results]

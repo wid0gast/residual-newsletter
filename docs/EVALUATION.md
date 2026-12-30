@@ -106,7 +106,7 @@ Claude then compared each statement with the closest passages in its source. Tha
 
 Both passages went back to the model with the reason, through `--send-back`. The new versions passed the checks and a second reading. Nobody wrote or edited the text, and the issue says that two passages were sent back. So the checks alone would have let through two errors in 16 passages. The scheduled run has no such reader. "Why it matters" is the model's opinion and was not scored. Some of it is stronger than the evidence.
 
-This was the second attempt that evening. In the first, Hacker News did not answer. We stopped it, because votes from there feed the ranking, and used a complete collection made at 18:45.
+This was the second attempt that evening. In the first, Hacker News did not answer. We stopped it, because votes from there feed the ranking, and used a complete collection made at 18:45. The code now tries failed sources a second time. If Hacker News is still down, the first scheduled run is held.
 
 The rule about units of time was added after a review in which we fed the checker deliberately wrong drafts. Run over our saved drafts, it found a real error the older checks had passed: "15,000 messages over two days". The source says "over the course of the session", which ran from one afternoon into that night. That draft is not in the published issue.
 

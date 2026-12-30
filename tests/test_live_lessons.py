@@ -753,3 +753,33 @@ def test_an_opening_that_is_too_long_loses_its_last_sentences(item):
             return {"intro": "Acme released Foo 3. " + "It is a model that you can try on your own tasks today. " * 6}, "m"
     text, notes = write_intro([s], Model())
     assert text.startswith("Acme released Foo 3.") and text.endswith("today.") and 40 < len(text.split()) <= 60 and not notes
+
+
+def test_a_source_that_was_busy_gets_a_second_chance():
+    calls = []
+
+    def api(r):
+        calls.append(r.url.host)
+        if r.url.host == "busy.com" and calls.count("busy.com") <= 3:      # all three tries of the first round
+            raise httpx.ReadTimeout("slow")
+        if r.url.host == "gone.com":
+            return httpx.Response(404)
+        return httpx.Response(200, text="<rss version='2.0'><channel><item><title>News</title><link>https://a.com/1</link>"
+                                        "<pubDate>Tue, 22 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>")
+    src = [{"id": h, "name": h, "adapter": "rss", "kind": "lab", "url": f"https://{h}.com/feed"} for h in ("busy", "fine", "gone")]
+    items, health = collect(src, Http(transport=httpx.MockTransport(api)), *config.window("2026-12-28", 7))
+    assert [h["ok"] for h in health] == [True, True, False] and {i.source for i in items} == {"busy", "fine"}
+    assert calls.count("fine.com") == 1
+
+
+def test_a_scheduled_run_waits_once_for_hacker_news_but_a_manual_one_does_not(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "ISSUES", tmp_path / "issues")
+    replay = config.ROOT / "data/replay"
+    (tmp_path / "x-items.json").write_bytes((replay / "openrouter-items.json").read_bytes())
+    health = json.loads((replay / "openrouter-health.json").read_text(encoding="utf-8"))
+    (tmp_path / "x-health.json").write_text(json.dumps([{**h, "ok": h["ok"] and h["id"] != "hn"} for h in health]), encoding="utf-8")
+    run = ["build", "--date", "2026-12-28", "--items", str(tmp_path / "x-items.json"), "--pages", str(replay / "openrouter-pages.json"),
+           "--replay", str(replay / "openrouter-answers.json")]
+    assert cli.main([*run, "--wait-for-model"]) == 2
+    assert cli.main([*run, "--wait-for-model"]) == 0
+    assert cli.main([*run, "--force"]) == 0
