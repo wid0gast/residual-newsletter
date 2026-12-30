@@ -73,7 +73,7 @@ def retry_note(draft: dict, problems: list[str]) -> str:
             "Return the whole JSON object again with this fixed. Keep what was right.")
 
 
-def write_story(s: Story, llm, system: str) -> None:
+def write_story(s: Story, llm, system: str, objection: str = "") -> None:
     src, user, note = evidence(s), prompt(s), ""
     s.checks = []
     if llm is not None:
@@ -84,7 +84,7 @@ def write_story(s: Story, llm, system: str) -> None:
                 s.checks.append(f"attempt {attempt + 1}: {str(e)[:200]}")
                 raise
             copy = verify.shorten(copy)
-            problems = verify.check(copy, src)
+            problems = verify.check(copy, src) + ([f"an editor says: {objection}"] if objection and not attempt else [])
             if attempt and len(problems) == 1 and problems[0].startswith(verify.CAVEAT_ONLY):
                 s.checks.append(f"caveat dropped: {problems[0]}")
                 copy, problems = {**copy, "caveat": ""}, []
@@ -96,7 +96,7 @@ def write_story(s: Story, llm, system: str) -> None:
     s.copy, s.written_by = excerpt(s), "excerpt"
 
 
-def write_intro(stories: list[Story], llm) -> tuple[str, list[str]]:
+def write_intro(stories: list[Story], llm, objection: str = "") -> tuple[str, list[str]]:
     system, note = (ROOT / "prompts/intro.md").read_text(encoding="utf-8"), ""
     notes: list[str] = []
     # Excerpts are quotations, so the opening is built only from entries the model wrote.
@@ -106,8 +106,12 @@ def write_intro(stories: list[Story], llm) -> tuple[str, list[str]]:
             out, _ = llm.complete(system, "<entries>\n" + entries.replace("<", "‹") + "\n</entries>" + note, INTRO, tag="intro")
         except LLMError as e:
             return "", [*notes, f"intro: {e}"]
-        text = str(out.get("intro", "")).strip()
-        problems = verify.check_intro(text, entries)
+        said = verify.SENTENCE_END.split(str(out.get("intro", "")).strip())
+        while len(said) > 1 and sum(len(x.split()) for x in said) > 60:        # models cannot count words
+            said.pop()
+        text = " ".join(said)
+        out = {"intro": text}
+        problems = verify.check_intro(text, entries) + ([f"an editor says: {objection}"] if objection and not attempt else [])
         if not problems:
             return text, notes
         notes.append(f"intro attempt {attempt + 1} rejected: " + "; ".join(problems))
@@ -115,7 +119,9 @@ def write_intro(stories: list[Story], llm) -> tuple[str, list[str]]:
     return "", notes
 
 
-def write_issue(stories: list[Story], llm) -> tuple[str, list[str]]:
+def write_issue(stories: list[Story], llm, objections: dict[str, str] | None = None) -> tuple[str, list[str]]:
+    """An editor may send a passage back with a reason. The model rewrites it, and the new text is checked like any other."""
+    objections = objections or {}
     system = (ROOT / "prompts/story.md").read_text(encoding="utf-8")
     notes: list[str] = []
     if llm is not None:
@@ -124,12 +130,12 @@ def write_issue(stories: list[Story], llm) -> tuple[str, list[str]]:
     lead = lead_story(stories)
     for s in sorted(stories, key=lambda s: (s is not lead, s.section != "residual")):
         try:
-            write_story(s, llm, system)
+            write_story(s, llm, system, objections.get(s.id, ""))
         except LLMError as e:
             notes.append(f"{s.id}: {e}")
             s.copy, s.written_by = excerpt(s), "excerpt"
     if llm is None or all(s.written_by == "excerpt" for s in stories):
         return "", notes
     llm.hold_back = 0
-    intro, more = write_intro(stories, llm)
+    intro, more = write_intro(stories, llm, objections.get("intro", ""))
     return intro, notes + more

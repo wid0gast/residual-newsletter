@@ -190,6 +190,9 @@ def is_known(name: str, squeezed: str) -> bool:
     return any(re.sub(r"[\s\-]", "", flat(n)) in squeezed for n in (plain, head, single))
 
 
+SENTENCE_END = re.compile(r"(?<=[a-z0-9%)][.!?])\s+(?=[A-Z0-9\"“])")
+
+
 def shorten(copy: dict) -> dict:
     """Drop whole sentences from the end of a field that runs over. Models cannot count words, and the prompt asks for
     the most important fact first, so this loses less than rejecting the draft. No word is changed."""
@@ -197,7 +200,7 @@ def shorten(copy: dict) -> dict:
     for f, least in SHORTEST.items():
         if not isinstance(copy.get(f), str):
             continue
-        parts = re.split(r"(?<=[a-z0-9%)][.!?])\s+(?=[A-Z0-9\"“])", copy[f].strip())
+        parts = SENTENCE_END.split(copy[f].strip())
         while len(parts) > 1 and len(" ".join(parts).split()) > LIMITS[f] and len(" ".join(parts[:-1]).split()) >= least:
             parts.pop()
         out[f] = " ".join(parts)

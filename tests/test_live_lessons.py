@@ -723,3 +723,33 @@ def test_percent_and_times_are_different_units():
     assert verify.measures("up 40%") == verify.measures("up 40 percent") == {("%", 40.0)}
     assert verify.measures("40x faster") == {("x", 40.0)}
     assert verify.wrong_units("It is 40% faster.", "It is 40x faster.") == ["40%"]
+
+
+def test_an_editor_can_send_a_passage_back_with_a_reason(item):
+    text = "Acme released Foo 3 with 70B parameters today. The test results are strong and the weights are open. "
+    copy = {"headline": "Acme releases Foo 3", "what": "Acme released Foo 3 with 70B parameters and open weights.",
+            "why": "Try it on your own tasks first.", "caveat": "", "support": ["Acme released Foo 3 with 70B parameters"]}
+    asked = []
+
+    class Model:
+        hold_back = 0
+
+        def complete(self, system, user, schema, tag=""):
+            asked.append((tag, user))
+            return ({"intro": "Acme released Foo 3."} if tag == "intro" else copy), "m"
+    stories = [Story(items=[item(f"Foo {n}", url=f"https://a.com/{n}", publisher="Acme")], section="tools", text=text) for n in range(2)]
+    first, second = stories
+    intro, _ = write_issue(stories, Model(), {second.id: "the weights came later", "intro": "it is dull"})
+    assert [tag for tag, _ in asked] == [first.id, second.id, second.id, "intro", "intro"] and intro
+    assert "an editor says: the weights came later" in asked[2][1] and "it is dull" in asked[4][1]
+    assert second.written_by == "m" and "the weights came later" in second.checks[0]
+
+
+def test_an_opening_that_is_too_long_loses_its_last_sentences(item):
+    s = Story(items=[item("Foo 3")], copy={"headline": "Acme releases Foo 3", "what": "Acme released Foo 3.", "why": "Try it."}, written_by="m")
+
+    class Model:
+        def complete(self, *a, **k):
+            return {"intro": "Acme released Foo 3. " + "It is a model that you can try on your own tasks today. " * 6}, "m"
+    text, notes = write_intro([s], Model())
+    assert text.startswith("Acme released Foo 3.") and text.endswith("today.") and 40 < len(text.split()) <= 60 and not notes

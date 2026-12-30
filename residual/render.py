@@ -93,7 +93,7 @@ def chart(rows: list[dict], chosen: set[str], pick: str) -> dict:
     """Geometry for the residual plot: one stem per story, from the fitted line to where the story sits."""
     if len(rows) < 3:
         return {}
-    w, h, left, right, top, bottom = 760, 300, 8, 8, 18, 34
+    w, h, left, right, top, bottom = 760, 280, 8, 8, 18, 14
     ys = [r["y"] for r in rows] + [r["fit"] for r in rows]
     lo, hi = min(ys) - 0.03, max(ys) + 0.03
 

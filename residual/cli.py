@@ -83,6 +83,9 @@ def stories_without_model(issue: dict) -> bool:
 
 
 def build(a: argparse.Namespace) -> int:
+    if any("=" not in x for x in a.send_back):
+        log.error("--send-back needs ID=REASON")
+        return 1
     date = a.date or config.issue_date()
     try:
         monday = datetime.strptime(date, "%Y-%m-%d").weekday() == 0
@@ -138,7 +141,11 @@ def build(a: argparse.Namespace) -> int:
             llm = ClaudeCode(cfg["claude"]) if a.writer == "claude" else OpenRouter(cfg["writer"])
         except LLMError as e:
             log.warning("writing without a model: %s", e)
-    intro, notes = write_issue(chosen, llm)
+    objections = dict(x.split("=", 1) for x in a.send_back)
+    if unknown := set(objections) - {s.id for s in chosen} - {"intro"}:
+        log.error("no such story in this issue: %s", ", ".join(sorted(unknown)))
+        return 1
+    intro, notes = write_issue(chosen, llm, objections)
 
     pool = [{"title": s.lead.title, "urls": [i.url for i in s.items], "sources": sorted({i.source for i in s.items}),
              "kind": s.lead.kind, "score": round(s.score, 3), "rank": n + 1} for n, s in enumerate(ranked)]
@@ -150,7 +157,8 @@ def build(a: argparse.Namespace) -> int:
                        "sources": sum(h["ok"] for h in health) or len({i.source for i in items}),
                        "writers": writers, "calls": getattr(llm, "calls", 0),
                        "repaired": sum(bool(s.checks) and s.written_by != "excerpt" for s in chosen),
-                       "excerpts": sum(s.written_by == "excerpt" for s in chosen), "notes": notes}}
+                       "excerpts": sum(s.written_by == "excerpt" for s in chosen), "notes": notes,
+                       "sent_back": objections}}
     if disclosure := getattr(llm, "disclosure", ""):
         issue["disclosure"] = disclosure
     issue["held"] = gate(issue, cfg, render.email_html(issue) if chosen else "")
@@ -182,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--force", action="store_true")
     b.add_argument("--items", help="use saved items instead of the network")
     b.add_argument("--pages", help="use saved page text instead of the network")
+    b.add_argument("--send-back", action="append", default=[], metavar="ID=REASON",
+                   help='have the model rewrite one entry, or "intro", for the reason given')
     b.add_argument("--replay", help="use saved model answers")
     d = sub.add_parser("deliver", help="send an issue; safe to run twice")
     d.add_argument("--date")

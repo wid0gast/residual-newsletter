@@ -44,6 +44,7 @@ A failed run opens a GitHub issue with a link to the log.
 | "only N of M sources answered" | Usually a network fault | Run it again later |
 | One source keeps failing | Its address changed | Update or remove it in `sources.yaml` |
 | The same story appears twice | Clustering missed it | Add the pair as a test, then adjust the rules |
+| A draft says something wrong | The checker cannot see it | `bash run.sh --send-back "ID=what is wrong"`, or `"intro=what is wrong"`. The model rewrites that passage and the page says so. IDs are in the issue file |
 | A wrong fact was published | The checker has a gap | Correct the entry in the issue file, and add a line `"correction": "An earlier version said ..."` beside `"date"`. Rerun the workflow. The notice appears at the top of the web page. An email that has gone out is not sent again. Add the case to `test_verify_and_write.py` |
 
 Nothing is sent when a build fails.

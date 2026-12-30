@@ -37,45 +37,45 @@
   <h1 class="wordmark"><a href="{{ root }}index.html">{{ n.name }}</a></h1>
   <p class="tagline">{{ n.tagline }}</p>
   <p class="dates">{{ issue.date | longday }}. Covers {{ from_day | day }} to {{ to_day | day }}.</p>
+  <nav aria-label="Sections">{% for label, group in sections %}<a href="#s{{ loop.index }}">{{ label }}</a>{% endfor %}{% if pick %}<a class="to-pick" href="#residual">The residual</a>{% endif %}</nav>
 </header>
+{% if chart %}
+<figure class="plot">
+  <svg viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="group" aria-label="Residual plot of this week's stories. The same data is in the table below.">
+    {% for p in chart.points %}
+    <a href="{{ p.url }}" class="{{ p.state }}" aria-label="{{ p.title }}">
+      <title>{{ p.title }}
+Popularity percentile {{ (p.x * 100) | round | int }}, merit {{ '%.2f' | format(p.y) }}, residual {{ '%+.2f' | format(p.residual) }}</title>
+      <line x1="{{ p.cx }}" y1="{{ p.fy }}" x2="{{ p.cx }}" y2="{{ p.cy }}"/>
+      <circle class="hit" cx="{{ p.cx }}" cy="{{ p.cy }}" r="12"/>
+      <circle class="dot" cx="{{ p.cx }}" cy="{{ p.cy }}" r="{{ 4 if p.state == 'seen' else 6 }}"/>
+    </a>
+    {% endfor %}
+    <line class="fit" x1="{{ chart.line[0] }}" y1="{{ chart.line[1] }}" x2="{{ chart.line[2] }}" y2="{{ chart.line[3] }}"/>
+  </svg>
+  <p class="ends"><span>Less popular</span><span>More popular</span></p>
+  <figcaption>Each dot is one of this week’s {{ chart.count }} stories with a known popularity. The line is the merit its popularity predicts. The higher above it, the more popularity undersold the story.</figcaption>
+  <p class="key"><span class="k chosen"></span>In this issue <span class="k pick"></span>The residual <span class="k seen"></span>Considered, not chosen</p>
+</figure>
+{% endif %}
 <main>
   {% if issue.correction %}<p class="correction"><strong>Correction.</strong> {{ issue.correction }}</p>{% endif %}
   {% if issue.intro %}<p class="intro">{{ issue.intro }}</p>{% endif %}
   {{ entry(lead, true) }}
   {% for label, group in sections %}
-  <section>
+  <section id="s{{ loop.index }}">
     <h2>{{ label }}</h2>
-    {% for s in group %}{{ entry(s) }}{% endfor %}
+    <div>{% for s in group %}{{ entry(s) }}{% endfor %}</div>
   </section>
   {% endfor %}
   {% if pick %}
-  <section class="residual">
+  <section class="residual" id="residual">
     <h2>The residual</h2>
+    <div>
     <p class="note">Each week we fit a line that predicts a story’s merit from its popularity. Among the less popular stories that lie above the line and are not covered above, this one has the most merit. A tie goes to the one with more votes.</p>
     {{ entry(pick) }}
-  </section>
-  {% endif %}
-  {% if chart %}
-  <figure class="plot">
-    <figcaption><b>What popularity missed.</b> Every story this week with a known popularity ({{ chart.count }}). Stems run from what its popularity predicts to its merit, which combines source trust, fit for builders, evidence and novelty.</figcaption>
-    <div class="scroll">
-    <svg viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="group" aria-label="Residual plot of this week's stories. The same data is in the table below.">
-      {% for p in chart.points %}
-      <a href="{{ p.url }}" class="{{ p.state }}" aria-label="{{ p.title }}">
-        <title>{{ p.title }}
-Popularity percentile {{ (p.x * 100) | round | int }}, merit {{ '%.2f' | format(p.y) }}, residual {{ '%+.2f' | format(p.residual) }}</title>
-        <line x1="{{ p.cx }}" y1="{{ p.fy }}" x2="{{ p.cx }}" y2="{{ p.cy }}"/>
-        <circle class="hit" cx="{{ p.cx }}" cy="{{ p.cy }}" r="12"/>
-        <circle class="dot" cx="{{ p.cx }}" cy="{{ p.cy }}" r="{{ 4 if p.state == 'seen' else 6 }}"/>
-      </a>
-      {% endfor %}
-      <line class="fit" x1="{{ chart.line[0] }}" y1="{{ chart.line[1] }}" x2="{{ chart.line[2] }}" y2="{{ chart.line[3] }}"/>
-      <text x="8" y="{{ chart.h - 10 }}">Less popular</text>
-      <text x="{{ chart.w - 8 }}" y="{{ chart.h - 10 }}" text-anchor="end">More popular</text>
-    </svg>
     </div>
-    <p class="key"><span class="k chosen"></span>In this issue <span class="k pick"></span>The residual <span class="k seen"></span>Considered, not chosen</p>
-  </figure>
+  </section>
   {% endif %}
   {% if links %}
   <section>
@@ -87,7 +87,8 @@ Popularity percentile {{ (p.x * 100) | round | int }}, merit {{ '%.2f' | format(
   {% endif %}
   <section class="made">
     <h2>How this issue was made</h2>
-    <p>A program read {{ thousands(issue.stats['items']) }} items from {{ issue.stats.sources }} sources, grouped them into {{ thousands(issue.stats.stories) }} stories and ranked them with fixed, published rules. A language model wrote the entries. Every number, name and quoted passage was then checked against the source text by code. No person edited the text.</p>
+    <div>
+    <p>A program read {{ thousands(issue.stats['items']) }} items from {{ issue.stats.sources }} sources, grouped them into {{ thousands(issue.stats.stories) }} stories and ranked them with fixed, published rules. A language model wrote the entries. Every number, name and quoted passage was then checked against the source text by code. No person edited the text.{% if issue.stats.get('sent_back') %} An editor sent {{ issue.stats.sent_back | length }} of the passages back to the model with a reason, and it wrote {{ 'it' if issue.stats.sent_back | length == 1 else 'them' }} again.{% endif %}</p>
     <p>{% if issue.stats.excerpts %}For {{ issue.stats.excerpts }} {{ 'entry' if issue.stats.excerpts == 1 else 'entries' }} the model gave no text that passed, so the source’s own words are shown instead. {% endif %}{% if issue.disclosure is defined %}{{ issue.disclosure }} {% endif %}“Why it matters” is the model’s inference. Follow the links before you rely on anything here.</p>
     <details>
       <summary>All {{ issue.pool | length }} stories considered, in ranked order</summary>
@@ -96,6 +97,7 @@ Popularity percentile {{ (p.x * 100) | round | int }}, merit {{ '%.2f' | format(
         <tbody>{% for r in issue.pool %}<tr><td>{{ r.rank }}</td><td><a href="{{ r.urls[0] }}">{{ r.title }}</a></td><td>{{ '%.2f' | format(r.score) }}</td></tr>{% endfor %}</tbody>
       </table></div>
     </details>
+    </div>
   </section>
 </main>
 <footer><p><a href="{{ root }}index.html">All issues</a> <a href="{{ root }}feed.xml">RSS</a>{% if repo %} <a href="https://github.com/{{ repo }}">Source code</a>{% endif %} <a href="issue.json">Data for this issue</a></p></footer>

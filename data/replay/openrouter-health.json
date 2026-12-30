@@ -320,6 +320,30 @@
   "error": null
  },
  {
+  "id": "vals",
+  "ok": true,
+  "fetched": 49,
+  "in_window": 2,
+  "newest": "2026-12-22T12:00:00+00:00",
+  "error": null
+ },
+ {
+  "id": "meta_eng",
+  "ok": true,
+  "fetched": 9,
+  "in_window": 0,
+  "newest": "2026-12-14T17:00:41+00:00",
+  "error": null
+ },
+ {
+  "id": "ianbarber",
+  "ok": true,
+  "fetched": 15,
+  "in_window": 2,
+  "newest": "2026-12-26T15:00:00+00:00",
+  "error": null
+ },
+ {
   "id": "lesswrong",
   "ok": true,
   "fetched": 10,
@@ -331,7 +355,7 @@
   "id": "techcrunch",
   "ok": true,
   "fetched": 20,
-  "in_window": 14,
+  "in_window": 13,
   "newest": "2026-12-28T22:30:28+00:00",
   "error": null
  },

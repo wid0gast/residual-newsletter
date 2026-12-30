@@ -91,11 +91,26 @@ Each entry must pass these checks, or the source's own words are used:
 7. A caveat may not say that the source leaves something out when the source mentions it. If the retry repeats this, only the caveat is dropped.
 8. No links, markup, contact details, requests for keys or passwords, promotional words or overlong fields.
 
-<!-- writing-results -->
+**How did the published issue go?** Nemotron 3 Ultra, a free model, wrote it on the evening of December 29, 2026. No model call failed.
+
+| | Of 15 entries |
+|---|---|
+| Passed every check on the first draft | 13 |
+| Rejected once for copying the source's wording, passed when rewritten | 2 |
+| Fell back to an excerpt | 0 |
+
+Claude then compared each statement with the closest passages in its source. That reading found two errors that the checks had passed:
+
+- The opening said that Moonshot AI, Tencent and Z.ai had each released "long-context multimodal models". Z.ai's page says neither thing about GLM-5.4.
+- The entry on OpenAI's agents listed a game among the things they made spontaneously. The source says that the employee asked them to build it.
+
+Both passages went back to the model with the reason, through `--send-back`. The new versions passed the checks and a second reading. Nobody wrote or edited the text, and the issue says that two passages were sent back. So the checks alone would have let through two errors in 16 passages. The scheduled run has no such reader. "Why it matters" is the model's opinion and was not scored. Some of it is stronger than the evidence.
+
+This was the second attempt that evening. In the first, Hacker News did not answer. We stopped it, because votes from there feed the ranking, and used a complete collection made at 18:45.
 
 The rule about units of time was added after a review in which we fed the checker deliberately wrong drafts. Run over our saved drafts, it found a real error the older checks had passed: "15,000 messages over two days". The source says "over the course of the session", which ran from one afternoon into that night. That draft is not in the published issue.
 
-Rule 7 comes from reading all eight written entries of the published issue next to their sources. Every statement in their summaries was supported. One caveat was not: it said Mistral gave no detail on contamination checks, but Mistral does mention "measures to exclude training-data contamination". Of the five such claims in 41 saved drafts, this was the only wrong one. The caveat has been dropped.
+Rule 7 comes from reading the eight written entries of an earlier version of this issue next to their sources. Every statement in their summaries was supported. One caveat was not: it said Mistral gave no detail on contamination checks, but Mistral does mention "measures to exclude training-data contamination". Of the five such claims in 41 saved drafts, this was the only wrong one. The caveat has been dropped.
 
 **How much does it catch?** We took the 26 different drafts that pass the checker and put one error at a time into the summary.
 
@@ -122,7 +137,7 @@ The 84 test sentences keep the source's wording. A rephrased claim is harder to 
 
 ## What did the first issue miss?
 
-[The review of December 28](REVIEW-2026-12-28.md) compares it with 75 links from human editors for the same week. We printed 11, saw 12 more and never collected 52. Most of those are personal blogs and company sites outside our list. The largest single gap was lesswrong.com, with 5.
+[The review of December 28](REVIEW-2026-12-28.md) compares it with 75 links from human editors for the same week. We printed 11, saw 14 more and never collected 50. Most of those are personal blogs and company sites outside our list. The largest single gap was lesswrong.com, with 5.
 
 ## Do the parts work?
 

@@ -1,60 +1,85 @@
 :root { color-scheme: light dark; --page:#ffffff; --ink:#14202e; --soft:#566270; --rule:#d7dde4; --link:#1f5fb8;
-  --chosen:#257de0; --pick:#f47230; --seen:#b4bec9;
+  --chosen:#257de0; --pick:#f47230; --seen:#c3ccd6; --band:#eef3f8; --warm:#fef1e9; --warm-ink:#a83f0c;
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
 @media (prefers-color-scheme: dark) { :root { --page:#121a23; --ink:#e9eef3; --soft:#9caab8; --rule:#2c3947; --link:#8bb8f2;
-  --chosen:#338ced; --pick:#e76624; --seen:#4d5c6b; } }
+  --chosen:#4c9df5; --pick:#f58148; --seen:#43515f; --band:#19232e; --warm:#2b2120; --warm-ink:#f9a77f; } }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.6 var(--serif); }
 a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--chosen); outline-offset: 3px; }
-.mast, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-.mast { padding-top: 56px; padding-bottom: 40px; }
-.wordmark { margin: 0; font-weight: 400; font-size: clamp(64px, 15vw, 128px); line-height: .9; letter-spacing: -.045em; }
+main, footer { max-width: 1008px; margin: 0 auto; padding: 0 24px; }
+.mast, .plot { margin: 0; padding: 0 max(24px, calc((100% - 960px) / 2)); background: var(--band); }
+
+/* The header: the name, then this week's stories drawn as residuals. Both sit on one tinted band. */
+.mast { padding-top: 48px; padding-bottom: 28px; }
+.wordmark { margin: 0; font-weight: 400; font-size: clamp(68px, 14vw, 148px); line-height: .88; letter-spacing: -.05em; }
 .wordmark a { color: inherit; text-decoration: none; }
-.tagline { margin: 22px 0 0; font-size: 21px; line-height: 1.4; }
+.tagline { margin: 24px 0 0; font-size: 22px; line-height: 1.4; }
 .dates { margin: 6px 0 0; font: 15px/1.5 var(--sans); color: var(--soft); }
-.correction { margin: 0 0 32px; padding-left: 16px; border-left: 3px solid var(--pick); }
-.intro { margin: 0 0 48px; font-size: 23px; line-height: 1.5; }
-h2 { margin: 0 0 24px; padding-top: 14px; border-top: 2px solid var(--ink); font-size: 27px; font-weight: 400; line-height: 1.2; }
-section { margin: 64px 0 0; }
-.entry { margin: 0 0 40px; }
-.entry h2, .entry h3 { margin: 0 0 4px; padding: 0; border: 0; font-size: 23px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.entry.lead h2 { font-size: 34px; line-height: 1.15; letter-spacing: -.01em; }
-.entry h2 a, .entry h3 a { color: inherit; text-decoration: none; }
-.entry h2 a:hover, .entry h3 a:hover { text-decoration: underline; }
-.entry p { margin: 0 0 12px; }
-.entry .basis { font: 14px/1.5 var(--sans); color: var(--soft); }
-.entry .caveat { padding-left: 16px; border-left: 3px solid var(--rule); }
-.entry .more { display: flex; flex-wrap: wrap; gap: 4px 20px; font: 15px/1.6 var(--sans); }
-.note, .plot figcaption, .key { font: 15px/1.55 var(--sans); color: var(--soft); }
-.note { margin: -10px 0 24px; }
-.plot { margin: 64px 0 0; }
-.plot figcaption { margin-bottom: 16px; }
-.plot figcaption b { color: var(--ink); }
-.scroll { overflow-x: auto; }
-.plot svg { display: block; width: 100%; min-width: 560px; height: auto; }
-.plot line { stroke-width: 1.5; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 22px; font: 600 15px/1.6 var(--sans); }
+nav a { color: var(--ink); text-decoration-color: var(--chosen); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+nav .to-pick { text-decoration-color: var(--pick); }
+.plot { padding-bottom: 32px; }
+.plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plot line { stroke-width: 1.2; }
 .plot .hit { fill: transparent; }
-.plot .dot { stroke: var(--page); stroke-width: 2; }
+.plot .dot { stroke: var(--band); stroke-width: 1.5; }
 .plot .seen line { stroke: var(--seen); } .plot .seen .dot { fill: var(--seen); }
-.plot .chosen line { stroke: var(--chosen); } .plot .chosen .dot { fill: var(--chosen); }
-.plot .pick line { stroke: var(--pick); } .plot .pick .dot { fill: var(--pick); }
+.plot .chosen line { stroke: var(--chosen); stroke-width: 2.5; } .plot .chosen .dot { fill: var(--chosen); }
+.plot .pick line { stroke: var(--pick); stroke-width: 3; } .plot .pick .dot { fill: var(--pick); }
 .plot a:hover .dot, .plot a:focus .dot { stroke: var(--ink); }
-.plot a:hover line, .plot a:focus line { stroke-width: 3; }
+.plot a:hover line, .plot a:focus line { stroke: var(--ink); stroke-width: 3; }
 .plot .fit { stroke: var(--ink); stroke-width: 1.5; }
-.plot text { font: 13px var(--sans); fill: var(--soft); }
+.plot p, .plot figcaption, .note { font: 15px/1.55 var(--sans); color: var(--soft); }
+.plot .ends { display: flex; justify-content: space-between; margin: 0 0 14px; font-size: 13px; }
+.plot figcaption { max-width: 640px; }
+.key { margin: 10px 0 0; }
 .key .k { display: inline-block; width: 10px; height: 10px; margin: 0 7px 0 18px; border-radius: 50%; }
 .key .k:first-child { margin-left: 0; }
 .k.chosen { background: var(--chosen); } .k.pick { background: var(--pick); } .k.seen { background: var(--seen); }
+
+main { padding-top: 56px; }
+.correction { margin: 0 0 32px; padding-left: 16px; border-left: 3px solid var(--pick); }
+.intro { max-width: 800px; margin: 0 0 56px; font-size: clamp(21px, 2.6vw, 25px); line-height: 1.45; text-wrap: pretty; }
+h2 { margin: 0 0 24px; font-size: 27px; font-weight: 400; line-height: 1.2; text-wrap: balance; }
+section { margin: 72px 0 0; padding-top: 18px; border-top: 2px solid var(--ink); scroll-margin-top: 16px; }
+.entry { margin: 0 0 44px; }
+.entry:last-child { margin-bottom: 0; }
+.entry h2, .entry h3 { margin: 0 0 6px; font-size: 25px; font-weight: 700; line-height: 1.22; letter-spacing: -.005em; text-wrap: balance; }
+.entry.lead h2 { margin-bottom: 18px; font-size: clamp(36px, 5.6vw, 58px); line-height: 1.06; letter-spacing: -.022em; }
+.entry h2 a, .entry h3 a { color: inherit; text-decoration: none; }
+.entry h2 a:hover, .entry h3 a:hover { text-decoration: underline; text-decoration-color: var(--chosen); text-decoration-thickness: 2px; }
+.entry p { margin: 0 0 12px; text-wrap: pretty; }
+.entry .basis { font: 14px/1.5 var(--sans); color: var(--soft); }
+.entry .caveat { padding-left: 16px; border-left: 3px solid var(--rule); }
+.entry .more { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 0; font: 15px/1.6 var(--sans); }
+.entry .more a:first-child { font-weight: 600; }
+.residual { padding: 28px 24px 32px; border: 0; background: var(--warm); }
+.residual h2 { color: var(--warm-ink); }
+.residual .caveat { border-color: var(--pick); }
+.note { margin: 0 0 24px; }
 .links { margin: 0; padding: 0; list-style: none; }
 .links li { margin: 0 0 12px; }
 .links span { font: 14px var(--sans); color: var(--soft); white-space: nowrap; }
-.made { font: 16px/1.6 var(--sans); }
-.made h2 { font-family: var(--serif); }
+.made p, .made details { font: 16px/1.6 var(--sans); }
+.made p { margin: 0 0 14px; }
 summary { cursor: pointer; color: var(--link); }
+.scroll { overflow-x: auto; }
 table { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 14px; }
 th, td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 td:first-child, td:last-child { font-variant-numeric: tabular-nums; }
-footer { margin-top: 64px; padding-bottom: 56px; font: 15px var(--sans); }
+footer { margin-top: 72px; padding-bottom: 56px; font: 15px var(--sans); }
 footer a { margin-right: 20px; }
+
+/* With room to spare, section names move into the margin and stay in view while their stories scroll past. */
+@media (min-width: 900px) {
+  section, .entry.lead { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+  section > h2 { position: sticky; top: 24px; }
+  .entry.lead h2 { grid-column: 1 / -1; margin-bottom: 26px; }
+  .entry.lead > p { grid-column: 2; }
+  .entry.lead > .basis { grid-column: 1; grid-row: 2 / span 4; }
+  .residual { margin-left: -24px; margin-right: -24px; }
+}

@@ -100,7 +100,7 @@ Facts cannot leak from one story to another, a failure costs one entry instead o
 
 ### 17. Facts checked by code, not by a second model
 **Over:** a model acting as judge.
-Tests of hallucination detectors found [accuracy near 50% on hard cases](https://arxiv.org/abs/2410.13210). Whether a number appears in a text is not a judgment call, so a program decides it. What a program cannot decide is labeled as inference and linked to its source.
+Tests of hallucination detectors found [accuracy near 50% on hard cases](https://arxiv.org/abs/2410.13210). Whether a number appears in a text is not a judgment call, so a program decides it. What a program cannot decide is labeled as inference and linked to its source. An editor who spots an error does not fix the words. `--send-back` returns the passage to the model with the reason, and the new text goes through the same checks.
 
 ### 17a. Too long is shortened, not rejected
 **Over:** rejecting drafts that run over the word limit.
